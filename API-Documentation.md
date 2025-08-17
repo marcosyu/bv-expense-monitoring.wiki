@@ -1,28 +1,28 @@
-📖 BV Expense Monitoring (ExMon)
+# 📖 BV Expense Monitoring (ExMon) API Documentation
 
+## 🔑 Authentication
 
+All endpoints are validated using the `API_TOKEN`.  
+Protected pages that are behind authentication are secured using **JWT**.
 
-🔑 Authentication
+**Method:** Token-based (Bearer Token)  
 
-All endpoints are validated using the API_TOKEN.
-Protected pages that are behind the authentication are authenticated using JWT
-
-Method: Token-based (Bearer Token)
-
-Header:
-
+**Header:**
 Authorization: Bearer <your_token>
 
-📌 Endpoints
-1. Users
-Verification path are currently not being used but could be used on the future for password reset
+---
 
-Create User (Sign Up)
-POST /api/v1/users
+## 📌 Endpoints
 
+### 1. Users
 
-Request Body:
+Verification paths are currently not being used but could be in the future for password reset.
 
+#### Create User (Sign Up)
+**POST** `/api/v1/users`
+
+****Request Body:****
+```json
 {
   "email": "user@example.com",
   "password": "password123",
@@ -30,10 +30,10 @@ Request Body:
   "last_name": "Yu",
   "role": "employee"
 }
+```
+**Response:**
 
-
-Response:
-
+```json
 {
   "id": "uuid",
   "email": "user@example.com",
@@ -41,22 +41,22 @@ Response:
   "last_name": "Yu",
   "role": "employee"
 }
+```
+#### Update User
+**PATCH** /api/v1/users/:id
 
-Update User
-PATCH /api/v1/users/:id
+****Request Body:****
 
-
-Request Body:
-
+```json
 {
   "first_name": "Ken Zion",
   "last_name": "Yu",
   "role": "reviewer"
 }
+```
+**Response:**
 
-
-Response:
-
+```json
 {
   "id": "uuid",
   "email": "ken@exmon.com",
@@ -64,22 +64,22 @@ Response:
   "last_name": "Yu",
   "role": "reviewer"
 }
-
-2. Authentication
-Login
+```
+### 2. Authentication
+#### Login
 POST /api/v1/auth/login
 
+**Request Body:**
 
-Request Body:
-
+```json
 {
   "email": "user@example.com",
   "password": "password123"
 }
+```
+**Response:**
 
-
-Response:
-
+```json
 {
   "token": "jwt_token_here",
   "user": {
@@ -88,24 +88,24 @@ Response:
     "role": "employee"
   }
 }
+```
+#### Logout
+**DELETE** `/api/v1/auth/logout`
 
-Logout
-DELETE /api/v1/auth/logout
+**Response:**
 
-
-Response:
-
+```json
 { "message": "Logged out successfully" }
-
+```
 3. Expenses
-Expenses returns a collection of expenses everytime so that we can render the updated records on the index view
+Expenses always return a collection so the frontend can render updated records.
 
-List Expenses
-GET /api/v1/expenses
+#### List Expenses
+**GET** `/api/v1/expenses`
 
+**Response:**
 
-Response:
-
+```json
 [
   {
     "id": "uuid",
@@ -115,22 +115,23 @@ Response:
     "submitted_at": "2025-08-16T10:30:00Z"
   }
 ]
+```
+#### Create Expense
+**POST** `/api/v1/expenses`
 
-Create Expense
-POST /api/v1/expenses
+**Request Body:**
 
-
-Request Body:
-
+```json
 {
   "title": "Hotel Accommodation",
   "amount": 500,
   "currency": "USD"
 }
+```
 
+**Response:**
 
-Response:
-
+```json
 {
   "id": "uuid",
   "title": "Hotel Accommodation",
@@ -138,26 +139,102 @@ Response:
   "currency": "USD",
   "status": "draft"
 }
+```
+#### Update Expense
+**PATCH** `/api/v1/expenses/:id`
 
-Update Expense
-PATCH /api/v1/expenses/:id
+**Request Body:**
 
-Submit Expense
-POST /api/v1/expenses/:id/submit
+```json
+{
+  "title": "Hotel Accommodation",
+  "amount": 500,
+  "currency": "USD"
+}
+```
 
-Approve Expense
-POST /api/v1/expenses/:id/approve
+**Response:**
 
-Reject Expense
-POST /api/v1/expenses/:id/reject
+```json
+{
+  "id": "uuid",
+  "title": "Hotel Accommodation",
+  "amount": 500,
+  "currency": "USD",
+  "status": "draft"
+}
+```
+#### Submit Expense
+**POST** `/api/v1/expenses/:id/submit`
+**Request Body:**
+
+```json
+{}
+```
+
+**Response:**
+
+```json
+[
+  {
+    "id": "uuid",
+    "title": "Flight to Tokyo",
+    "amount": 200.0,
+    "status": "submitted",
+    "submitted_at": "2025-08-16T10:30:00Z"
+  }
+]
+```
+
+#### Approve Expense
+**POST** `/api/v1/expenses/:id/approve`
+```json
+{}
+```
+
+**Response:**
+
+```json
+[
+  {
+    "id": "uuid",
+    "title": "Flight to Tokyo",
+    "amount": 200.0,
+    "status": "submitted",
+    "submitted_at": "2025-08-16T10:30:00Z"
+  }
+]
+```
+
+#### Reject Expense
+**POST** `/api/v1/expenses/:id/reject`
+```json
+{}
+```
+
+**Response:**
+
+```json
+[
+  {
+    "id": "uuid",
+    "title": "Flight to Tokyo",
+    "amount": 200.0,
+    "status": "submitted",
+    "submitted_at": "2025-08-16T10:30:00Z"
+  }
+]
+```
 
 📂 Error Responses
-
 All error responses follow this structure:
 
+```json
 {
   "error": "Validation failed",
   "details": {
     "email": ["has already been taken"]
   }
 }
+```
+css
